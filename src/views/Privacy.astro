@@ -42,7 +42,17 @@ const titles = fr
       "Security",
       "Client websites",
     ];
-const ids = ["controller", "data", "prospecting", "no-tracking", "retention", "providers", "rights", "security", "client-sites"];
+const ids = [
+  "controller",
+  "data",
+  "prospecting",
+  "no-tracking",
+  "retention",
+  "providers",
+  "rights",
+  "security",
+  "client-sites",
+];
 const section = (index: number) => ({ id: ids[index], index, title: titles[index] });
 ---
 
@@ -73,6 +83,12 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
           pas enregistrées sur le serveur. Un e-mail de confirmation vous est envoyé.
         </li>
         <li>
+          <strong class="font-medium text-ink">Réservation d'un appel.</strong> Nom, e-mail, moment choisi et quelques
+          mots sur votre projet (facultatif). Ces données servent à fixer et à préparer l'appel, à votre demande. Elles
+          sont enregistrées dans l'agenda de {business.name}, installé sur son propre serveur chez Hetzner en Allemagne.
+          L'invitation et le lien vidéo vous sont envoyés par e-mail.
+        </li>
+        <li>
           <strong class="font-medium text-ink">Questionnaire de projet.</strong> Envoyé aux clients d'un projet de site,
           il rassemble les informations sur leur entreprise nécessaires à la préparation du site. Les réponses sont
           envoyées par e-mail et ne sont pas enregistrées sur le serveur. Pendant que vous le remplissez, un brouillon
@@ -80,8 +96,8 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
         </li>
         <li>
           <strong class="font-medium text-ink">Échanges et appels.</strong> Les e-mails, messages WhatsApp et appels
-          (téléphone, WhatsApp, Google Meet) servent à préparer et à suivre votre projet. Les appels ne sont jamais
-          enregistrés ni transcrits.
+          (téléphone, WhatsApp, Google Meet, Jitsi Meet) servent à préparer et à suivre votre projet. Les appels ne sont
+          jamais enregistrés ni transcrits.
         </li>
         <li>
           <strong class="font-medium text-ink">Clients.</strong> Coordonnées professionnelles, numéro d'entreprise ou de
@@ -95,8 +111,8 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
         </li>
         <li>
           <strong class="font-medium text-ink">Protection contre les abus.</strong> Pour limiter les envois automatiques
-          du formulaire, l'adresse IP est gardée en mémoire {hours} heure au maximum, sans être enregistrée. C'est un
-          intérêt légitime&nbsp;: protéger le site.
+          du formulaire et de l'agenda, l'adresse IP est gardée en mémoire {hours} heure au maximum, sans être
+          enregistrée. C'est un intérêt légitime&nbsp;: protéger le site.
         </li>
         {umami && (
           <li>
@@ -119,6 +135,12 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
           quote, at your request. It is sent by email and not stored on the server. A confirmation email is sent to you.
         </li>
         <li>
+          <strong class="font-medium text-ink">Booking a call.</strong> Name, email, chosen time and a few words about
+          your project (optional). This data is used to set and prepare the call, at your request. It is stored in{" "}
+          {business.name}'s calendar, installed on its own server at Hetzner in Germany. The invitation and the video
+          link are sent to you by email.
+        </li>
+        <li>
           <strong class="font-medium text-ink">Project questionnaire.</strong> Sent to website project clients, it
           gathers the information about their business needed to prepare the site. Answers are sent by email and not
           stored on the server. While you fill it in, a draft is kept in your browser, on your device only, and erased
@@ -126,7 +148,8 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
         </li>
         <li>
           <strong class="font-medium text-ink">Messages and calls.</strong> Emails, WhatsApp messages and calls (phone,
-          WhatsApp, Google Meet) are used to prepare and follow your project. Calls are never recorded or transcribed.
+          WhatsApp, Google Meet, Jitsi Meet) are used to prepare and follow your project. Calls are never recorded or
+          transcribed.
         </li>
         <li>
           <strong class="font-medium text-ink">Clients.</strong> Business contact details, company or VAT number, files
@@ -139,9 +162,9 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
           name and account then appear on the bank statement.
         </li>
         <li>
-          <strong class="font-medium text-ink">Abuse protection.</strong> To limit automated form submissions, the IP
-          address is kept in memory for {hours} hour at most, without being stored. This is a legitimate interest:
-          protecting the site.
+          <strong class="font-medium text-ink">Abuse protection.</strong> To limit automated submissions of the form and
+          the calendar, the IP address is kept in memory for {hours} hour at most, without being stored. This is a
+          legitimate interest: protecting the site.
         </li>
         {umami && (
           <li>
@@ -163,8 +186,8 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
       <>
         <p>
           {business.name} contacte des indépendants et des petites entreprises de la région bruxelloise qui pourraient
-          avoir besoin d'un site. Les informations viennent uniquement de sources publiques&nbsp;: leur fiche Google Maps
-          et leur propre site.
+          avoir besoin d'un site. Les informations viennent uniquement de sources publiques&nbsp;: leur fiche Google
+          Maps et leur propre site.
         </p>
         <ul>
           <li>
@@ -183,8 +206,8 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
             jamais automatiquement. Les échanges sont gardés pour assurer le suivi.
           </li>
           <li>
-            <strong class="font-medium text-ink">Base légale.</strong> L'intérêt légitime&nbsp;: proposer un service utile
-            à une entreprise, à partir d'informations qu'elle publie elle-même.
+            <strong class="font-medium text-ink">Base légale.</strong> L'intérêt légitime&nbsp;: proposer un service
+            utile à une entreprise, à partir d'informations qu'elle publie elle-même.
           </li>
           <li>
             <strong class="font-medium text-ink">Ne plus être contacté.</strong> Répondez simplement au message, ou
@@ -207,8 +230,8 @@ const section = (index: number) => ({ id: ids[index], index, title: titles[index
           </li>
           <li>
             <strong class="font-medium text-ink">Website check.</strong> A few public pages of the website are read by
-            our <a href={robot}>site checker</a> to spot what could be improved (speed, display on phones, ways to get in
-            touch). Screenshots of these pages are analysed by Anthropic, with no other personal data.
+            our <a href={robot}>site checker</a> to spot what could be improved (speed, display on phones, ways to get
+            in touch). Screenshots of these pages are analysed by Anthropic, with no other personal data.
           </li>
           <li>
             <strong class="font-medium text-ink">Contact.</strong> Every message is reviewed and sent by a person, never

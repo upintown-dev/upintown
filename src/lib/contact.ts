@@ -31,7 +31,7 @@ const limits: Record<keyof ContactForm, number> = {
   source: 200,
 };
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function readForm(data: FormData): ContactForm {
   const get = (key: keyof ContactForm) => String(data.get(key) ?? "").trim();
