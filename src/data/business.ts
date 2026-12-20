@@ -30,7 +30,7 @@ export const legal = {
   /** ISO date of the last legal notice change. */
   noticeUpdated: "2026-10-13",
   /** ISO date of the last privacy policy change. */
-  privacyUpdated: "2026-12-13",
+  privacyUpdated: "2026-12-20",
   /** ISO date of the last change to the site checker page. */
   robotUpdated: "2026-12-13",
   owner: "Raphaël Genu",
@@ -79,6 +79,11 @@ export const processors = [
       en: "Client file storage and video calls (Google Meet)",
     },
     country: { fr: "Irlande, transferts possibles hors UE", en: "Ireland, possible transfers outside the EU" },
+  },
+  {
+    name: "8x8 (Jitsi Meet)",
+    purpose: { fr: "Appels vidéo réservés sur le site", en: "Video calls booked on the site" },
+    country: { fr: "États-Unis", en: "United States" },
   },
   {
     name: "WhatsApp",

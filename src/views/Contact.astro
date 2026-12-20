@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Booking from "../components/Booking.astro";
 import Faq from "../components/Faq.astro";
 import Highlights from "../components/Highlights.astro";
 import PageHeader from "../components/PageHeader.astro";
@@ -85,6 +86,9 @@ const t = {
   },
   callOrMessage: { fr: "Appel ou message", en: "Call or message" },
   next: { fr: "Ensuite", en: "What happens next" },
+  way: { fr: "Comment nous contacter", en: "How to get in touch" },
+  wayCall: { fr: "Réserver un appel", en: "Book a call" },
+  wayMessage: { fr: "Écrire un message", en: "Send a message" },
 };
 
 const faq = {
@@ -182,6 +186,12 @@ const formError = Object.keys(errors).length
     : status === "limited"
       ? "rate_limited"
       : undefined;
+// The message comes first for visitors who already picked a plan or a service, and when the form came back.
+const ways = [
+  { value: "call", label: t.wayCall[locale] },
+  { value: "message", label: t.wayMessage[locale] },
+];
+const firstWay = form.need || form.plan || formError ? "message" : "call";
 const card = "rounded-card bg-surface p-6 inset-ring inset-ring-ash-200 sm:p-8";
 const alert = "rounded-3xl bg-surface p-6 text-base font-medium text-danger-strong inset-ring-2 inset-ring-danger";
 ---
@@ -203,14 +213,21 @@ const alert = "rounded-3xl bg-surface p-6 text-base font-medium text-danger-stro
   </PageHeader>
 
   <div slot="full-width" class="paper-fade-out pb-24 sm:pb-32">
-    {/* After sending, the confirmation card stretches to the sidebar's height so both columns end together. */}
-    <div
-      class:list={[
-        "site-width grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8",
-        status === "sent" ? "items-stretch" : "items-start",
-      ]}
-    >
-      <div class="grid gap-6">
+    <div class="site-width grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8">
+      <div class="group/ways grid gap-6">
+        {status !== "sent" && (
+          <fieldset>
+            <legend class="sr-only">{t.way[locale]}</legend>
+            <div class="grid grid-cols-2 gap-1 rounded-full bg-surface p-1 inset-ring inset-ring-ash-200 sm:w-fit">
+              {ways.map(({ value, label }) => (
+                <label class="inline-flex h-12 cursor-pointer items-center justify-center rounded-full px-4 text-base font-semibold tracking-ui whitespace-nowrap text-ink transition-colors duration-200 select-none has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-iris-strong motion-reduce:transition-none sm:px-7">
+                  <input type="radio" name="way" value={value} checked={value === firstWay} class="sr-only" />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         {status === "failed" && (
           <p role="alert" class={alert}>
             {t.failed[locale]}
@@ -226,7 +243,7 @@ const alert = "rounded-3xl bg-surface p-6 text-base font-medium text-danger-stro
           <section
             role="status"
             aria-labelledby="sent-title"
-            class:list={[card, "flex flex-col items-center justify-center py-16 text-center sm:py-20"]}
+            class:list={[card, "flex flex-col items-center justify-center py-12 text-center sm:py-16"]}
           >
             <span class="grid size-16 place-items-center rounded-full bg-volt-soft text-volt-strong">
               <Checkmark class="size-8 [--check:var(--color-volt-soft)]" />
@@ -240,7 +257,12 @@ const alert = "rounded-3xl bg-surface p-6 text-base font-medium text-danger-stro
             </Button>
           </section>
         ) : (
-          <form method="post" novalidate data-error={formError} class:list={[card, "grid gap-8 sm:grid-cols-2"]}>
+          <form
+            method="post"
+            novalidate
+            data-error={formError}
+            class:list={[card, "grid gap-8 group-has-[input[value=call]:checked]/ways:hidden sm:grid-cols-2"]}
+          >
             <TextField
               id="name"
               label={t.name[locale]}
@@ -331,6 +353,9 @@ const alert = "rounded-3xl bg-surface p-6 text-base font-medium text-danger-stro
             </div>
           </form>
         )}
+
+        {/* Also under the confirmation: the call is the next step, so it can be set right away. */}
+        <Booking locale={locale} class="group-has-[input[value=message]:checked]/ways:hidden" />
       </div>
 
       <aside class="grid gap-6 lg:sticky lg:top-28">

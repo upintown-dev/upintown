@@ -1,0 +1,224 @@
+---
+import { bookingLimits, bookingText as t, call } from "../data/booking";
+import { htmlLang, type Locale } from "../data/i18n";
+import { path } from "../data/routes";
+import Checkmark from "./icons/Checkmark.astro";
+import Button from "./ui/Button.astro";
+import TextField from "./ui/TextField.astro";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const label = {
+  name: { fr: "Nom", en: "Name" },
+  namePlaceholder: { fr: "Marie Dupont", en: "Jane Smith" },
+  email: { fr: "E-mail", en: "Email" },
+  emailPlaceholder: { fr: "marie@entreprise.be", en: "jane@company.com" },
+  privacy: {
+    fr: "Vos données servent uniquement à préparer cet appel.",
+    en: "Your data is only used to prepare this call.",
+  },
+  privacyLink: { fr: "Politique de confidentialité", en: "Privacy policy" },
+};
+const messages = Object.fromEntries(
+  (["booking", "unavailable", "taken", "invalid", "limited", "failed"] as const).map((key) => [key, t[key][locale]]),
+);
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-iris-strong";
+const arrow = `grid size-11 cursor-pointer place-items-center rounded-full bg-surface text-ink inset-ring inset-ring-ash-200 transition-shadow duration-200 enabled:hover:inset-ring-ash-400 disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transition-none ${focus}`;
+---
+
+<section
+  aria-labelledby="booking-title"
+  class:list={["rounded-card bg-surface p-5 inset-ring inset-ring-ash-200 sm:p-8", className]}
+  data-booking
+  data-locale={locale}
+  data-lang={htmlLang[locale]}
+  data-zone={call.timeZone}
+  data-minutes={call.minutes}
+  data-messages={JSON.stringify(messages)}
+>
+  <div data-picker>
+    <h2 id="booking-title" class="text-2xl font-semibold tracking-title text-ink sm:text-3xl">
+      {t.title[locale]}
+    </h2>
+    <p class="mt-2 text-base leading-relaxed text-pretty text-ash-600">{t.intro[locale]}</p>
+
+    <p class="mt-8 text-base text-ash-600" role="status" data-status>
+      {t.loading[locale]}
+    </p>
+    <noscript>
+      <p class="mt-4 text-base text-ash-600">{t.noScript[locale]}</p>
+    </noscript>
+
+    <div class="mt-6" data-calendar hidden>
+      <div class="flex items-center justify-between gap-4">
+        <p class="text-ui font-semibold tracking-ui text-ink" aria-live="polite" data-month></p>
+        <div class="flex flex-none gap-2">
+          <button type="button" class={arrow} aria-label={t.previous[locale]} data-previous>
+            <svg
+              class="size-4"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <button type="button" class={arrow} aria-label={t.next[locale]} data-next>
+            <svg
+              class="size-4"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div
+        role="group"
+        aria-label={t.days[locale]}
+        class="mt-3 grid auto-cols-fr grid-flow-col gap-1.5 sm:gap-2"
+        data-days
+      ></div>
+      <p class="mt-6 text-base text-ash-600" data-empty hidden>
+        {t.emptyWeek[locale]}
+      </p>
+      <div role="group" aria-label={t.times[locale]} class="mt-6 grid gap-5" data-times>
+        {(["morning", "afternoon"] as const).map((part) => (
+          <div data-part={part}>
+            <p class="text-sm text-ash-600">{t[part][locale]}</p>
+            <div class="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4" data-slots />
+          </div>
+        ))}
+      </div>
+      <p class="mt-5 text-sm text-ash-600">{t.zone[locale]}</p>
+    </div>
+  </div>
+
+  <form
+    class="grid gap-6 sm:grid-cols-2 [&_[aria-invalid]]:inset-ring-2 [&_[aria-invalid]]:inset-ring-danger"
+    novalidate
+    data-details
+    hidden
+  >
+    <div class="flex items-center justify-between gap-4 rounded-3xl bg-paper p-5 sm:col-span-2">
+      <p class="grid gap-0.5">
+        <span class="text-sm text-ash-600">{t.chosen[locale]}</span>
+        <span
+          class="text-lg leading-snug font-semibold tracking-title text-ink outline-none"
+          tabindex="-1"
+          data-chosen
+        ></span>
+      </p>
+      <button
+        type="button"
+        class:list={[
+          "h-11 flex-none cursor-pointer rounded-full bg-surface px-5 text-ui font-semibold tracking-ui text-ink inset-ring inset-ring-ash-200 transition-shadow duration-200 hover:inset-ring-ash-400 motion-reduce:transition-none",
+          focus,
+        ]}
+        data-change
+      >
+        {t.change[locale]}
+      </button>
+    </div>
+    <TextField
+      id="booking-name"
+      name="name"
+      label={label.name[locale]}
+      placeholder={label.namePlaceholder[locale]}
+      autocomplete="name"
+      required
+      maxlength={bookingLimits.name}
+    />
+    <TextField
+      id="booking-email"
+      name="email"
+      type="email"
+      label={label.email[locale]}
+      placeholder={label.emailPlaceholder[locale]}
+      autocomplete="email"
+      required
+      maxlength={bookingLimits.email}
+    />
+    <TextField
+      id="booking-notes"
+      name="notes"
+      label={t.notes[locale]}
+      placeholder={t.notesPlaceholder[locale]}
+      multiline
+      rows={3}
+      maxlength={bookingLimits.notes}
+      class="sm:col-span-2"
+    />
+    <div hidden>
+      <label for="booking-fax">Fax</label>
+      <input id="booking-fax" name="fax" tabindex="-1" autocomplete="off" />
+    </div>
+    <p role="status" class="px-1 text-base text-ash-600 empty:hidden sm:col-span-2" data-progress></p>
+    <p role="alert" class="px-1 text-base font-medium text-danger-strong sm:col-span-2" data-error hidden></p>
+    <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+      <p class="max-w-sm px-1 text-sm leading-snug text-ash-600">
+        {label.privacy[locale]}{" "}
+        <a
+          href={path("privacy", locale)}
+          class="font-medium text-iris-strong underline underline-offset-2 hover:text-ink"
+        >
+          {label.privacyLink[locale]}
+        </a>
+      </p>
+      <Button type="submit" size="lg" class="self-start sm:self-auto" data-book>
+        {t.submit[locale]}
+      </Button>
+    </div>
+  </form>
+
+  <div class="flex flex-col items-center py-10 text-center sm:py-16" data-booked hidden>
+    <span class="grid size-16 place-items-center rounded-full bg-volt-soft text-volt-strong">
+      <Checkmark class="size-8 [--check:var(--color-volt-soft)]" />
+    </span>
+    <h2 class="mt-6 text-3xl font-semibold tracking-title text-ink outline-none" tabindex="-1" data-booked-title>
+      {t.bookedTitle[locale]}
+    </h2>
+    <p class="mt-3 text-lg font-medium text-ink" data-booked-when></p>
+    <p class="mt-2 max-w-md text-lg leading-relaxed text-pretty text-ash-600">{t.booked[locale]}</p>
+  </div>
+
+  <template data-day-template>
+    <button
+      type="button"
+      class:list={[
+        "grid cursor-pointer justify-items-center gap-0.5 rounded-2xl bg-paper py-3 text-ink transition-colors duration-200 enabled:hover:bg-ash-200 aria-pressed:bg-ink! aria-pressed:text-paper disabled:cursor-not-allowed disabled:bg-transparent disabled:text-ash-400 motion-reduce:transition-none sm:py-4",
+        focus,
+      ]}
+    >
+      <span class="text-sm" data-weekday></span>
+      <span class="text-xl font-semibold tracking-title tabular-nums sm:text-2xl" data-number></span>
+      <span class="sr-only" data-in-month></span>
+    </button>
+  </template>
+  <template data-slot-template>
+    <button
+      type="button"
+      class:list={[
+        "h-12 cursor-pointer rounded-full bg-surface text-base font-medium text-ink tabular-nums inset-ring inset-ring-ash-200 transition-colors duration-200 hover:bg-ink hover:text-paper motion-reduce:transition-none",
+        focus,
+      ]}
+    ></button>
+  </template>
+</section>
+
+<script>
+  import { setUpBooking } from "../lib/booking-calendar";
+
+  const root = document.querySelector<HTMLElement>("[data-booking]");
+  if (root) setUpBooking(root);
+</script>
