@@ -21,11 +21,11 @@ type Item =
   | { kind: "statement"; text: string; column: number };
 
 // Rows of three alternate: a tall project in the middle, then a statement in its place.
-// A statement only appears with a project on each side.
+// A statement only appears with a project on each side, and never when it would leave the last project alone.
 const items: Item[] = [];
 let next = 0;
 for (let row = 0; next < cards.length; row++) {
-  if (row % 2 === 0 || !statements.length) {
+  if (row % 2 === 0 || !statements.length || cards.length - next === 3) {
     cards
       .slice(next, next + 3)
       .forEach((card, column) => items.push({ kind: "project", card, tall: column === 1, column }));
