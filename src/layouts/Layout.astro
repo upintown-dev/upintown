@@ -35,6 +35,7 @@ const organization = {
   logo: new URL("/favicon.svg", site).href,
   email: business.email,
   telephone: business.phone.e164,
+  address: { "@type": "PostalAddress", addressCountry: business.country },
   areaServed: business.areaServed,
   sameAs: Object.values(business.social),
   contactPoint: {
