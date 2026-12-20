@@ -1,4 +1,4 @@
-# Generates a new cover for one blog post and proposes it in a pull request: on the article's blog/<slug> branch
+# Generates a new cover for one blog post and proposes it in a pull request: on the article's review branch
 # when it is still under review, else on a cover/<slug> branch from main.
 name: Blog cover
 
@@ -49,12 +49,18 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Take the post from its review branch, if any
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git fetch --no-tags origin "refs/heads/blog/$SLUG:refs/remotes/origin/blog/$SLUG"; then
-            echo "BRANCH=blog/$SLUG" >> "$GITHUB_ENV"
+          # Foundry names review branches blog/<slug>-<8 character timestamp>.
+          review=$(gh pr list --state open --limit 100 --json headRefName --jq '.[].headRefName' \
+            | grep -E "^blog/$SLUG(-[0-9a-z]{8})?$" | sort | tail -n 1 || true)
+          if [[ -n "$review" ]]; then
+            git fetch --no-tags origin "refs/heads/$review:refs/remotes/origin/$review"
+            echo "BRANCH=$review" >> "$GITHUB_ENV"
             # Only the post files: scripts always run from main.
-            git checkout "origin/blog/$SLUG" -- "src/content/posts/fr/$SLUG.md" "src/content/posts/en/$SLUG.md"
-            git checkout "origin/blog/$SLUG" -- "src/assets/blog/$SLUG" 2>/dev/null || true
+            git checkout "origin/$review" -- "src/content/posts/fr/$SLUG.md" "src/content/posts/en/$SLUG.md"
+            git checkout "origin/$review" -- "src/assets/blog/$SLUG" 2>/dev/null || true
           else
             echo "BRANCH=cover/$SLUG" >> "$GITHUB_ENV"
           fi
