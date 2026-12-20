@@ -5,24 +5,24 @@ import type { RouteId } from "./routes";
 /** Title tags of the main pages, before " | UpInTown". Other pages use their page name. */
 export const titles = {
   home: {
-    fr: "Création de site internet pour indépendants et PME",
-    en: "Small business websites, built and looked after",
+    fr: "Création de site internet en Belgique, prix fixe",
+    en: "Small business websites in Belgium",
   },
   services: {
     fr: "Services : site internet, entretien et fiche Google",
     en: "Services: website, care and Google presence",
   },
   websiteCreation: {
-    fr: "Création de site vitrine professionnel, prix affiché",
-    en: "Small business website creation, price up front",
+    fr: "Création de site vitrine en Belgique, prix affiché",
+    en: "Small business website creation in Belgium",
   },
   websiteCare: {
     fr: "Maintenance et hébergement de site web, e-mail compris",
     en: "Website maintenance and hosting, email included",
   },
   localSeo: {
-    fr: "Référencement local : fiche Google Business et avis",
-    en: "Local SEO: Google Business Profile and reviews",
+    fr: "Référencement local en Belgique : fiche Google et avis",
+    en: "Local SEO in Belgium: Google Business Profile, reviews",
   },
   pricing: {
     fr: "Tarifs : prix d'un site internet et formules mensuelles",
@@ -48,16 +48,16 @@ export const titles = {
 
 export const descriptions: Record<RouteId, Localized> = {
   home: {
-    fr: "Site internet, e-mail professionnel et fiche Google pris en charge pour les indépendants et petites entreprises, à prix fixe.",
-    en: "Website, professional email and Google profile taken care of for independents and small businesses, at a fixed price.",
+    fr: "Site internet, e-mail professionnel et fiche Google pris en charge pour les indépendants et petites entreprises en Belgique, à prix fixe.",
+    en: "Website, professional email and Google profile taken care of for independents and small businesses in Belgium, at a fixed price.",
   },
   services: {
-    fr: "Création de site internet, entretien et référencement local pour indépendants et petites entreprises.",
-    en: "Website creation, website care and local SEO for independents and small businesses.",
+    fr: "Création de site internet, entretien et référencement local pour indépendants et petites entreprises en Belgique.",
+    en: "Website creation, website care and local SEO for independents and small businesses in Belgium.",
   },
   websiteCreation: {
-    fr: "Création ou refonte de site vitrine pour indépendants et petites entreprises : textes rédigés pour vous, étapes validées une à une, prix affiché.",
-    en: "A new business website or a redesign for independents and small businesses: text written for you, stages approved one by one, published price.",
+    fr: "Création ou refonte de site vitrine pour indépendants et petites entreprises en Belgique : textes rédigés pour vous, étapes validées une à une, prix affiché.",
+    en: "A new business website or a redesign for independents and small businesses in Belgium: text written for you, stages approved one by one, published price.",
   },
   websiteCare: {
     fr: "Maintenance et hébergement de site internet : sécurité, nom de domaine, adresse e-mail professionnelle et petites modifications, à prix fixe.",
