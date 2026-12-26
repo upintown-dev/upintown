@@ -1,0 +1,28 @@
+---
+interface Props {
+  query: string;
+  /** In the page opening, played with the opening sequence instead of the scroll reveal. */
+  opening?: boolean;
+  class?: string;
+}
+
+const { query, opening = false, class: className } = Astro.props;
+---
+
+{/* Section label written as the Google search the section answers. Same size and ring as the site's Badge. */}
+<p
+  data-reveal-step={opening ? undefined : ""}
+  data-opening-step={opening ? "" : undefined}
+  class:list={[
+    "inline-flex h-9 w-fit items-center gap-2.5 rounded-full bg-surface pr-4 pl-3 text-sm leading-tight font-medium tracking-ui whitespace-nowrap text-ink inset-ring inset-ring-ash-200",
+    className,
+  ]}
+>
+  <span class="relative size-3.5 flex-none rounded-full ring-2 ring-ash-400 ring-inset" aria-hidden="true">
+    <span class="absolute -right-1 -bottom-1 h-1.5 w-0.5 -rotate-45 rounded-full bg-ash-400"></span>
+  </span>
+  <span>
+    <span class="sr-only">Recherche : </span>
+    {query}
+  </span>
+</p>
