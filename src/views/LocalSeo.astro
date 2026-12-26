@@ -330,7 +330,15 @@ const t = {
 
   <div class="grid gap-3 py-12 sm:py-16 lg:grid-cols-2">
     <Callout id="setup" Icon={Info} title={t.setupTitle[locale]} paragraphs={t.setup[locale]} />
-    <Callout id="expectations" Icon={Radar} title={t.honestTitle[locale]} paragraphs={t.honest[locale]} />
+    <Callout
+      id="expectations"
+      Icon={Radar}
+      title={t.honestTitle[locale]}
+      paragraphs={t.honest[locale]}
+      action={
+        locale === "fr" ? { href: "/agence-seo-bruxelles", label: "Notre agence SEO à Bruxelles" } : undefined
+      }
+    />
   </div>
 
   <Plans
