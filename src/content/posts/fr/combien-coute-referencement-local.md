@@ -47,7 +47,7 @@ Si vous confiez ce travail, voici ce que le prix recouvre en général.
 | Analyse des recherches, pages ajustées | Chaque mois | Sur quelles pages, et avec quel résultat montré ? |
 | Rapport | Chaque mois ou trimestre | Montre-t-il ce qui a été fait ? |
 
-Les prix publics restent rares dans ce métier, et ils ne couvrent pas toujours la même chose. Une agence belge qui affiche les siens annonce par exemple [un référencement complet à partir de 700 € par mois, ou un audit à partir de 595 €](https://www.clickforest.com/fr/blog/prix-seo-geo). Il s'agit d'un travail plus large que le seul référencement local, qui peut se justifier pour un site important ou un marché très disputé. Pour un indépendant ou une petite entreprise présente dans quelques communes, le besoin est souvent plus modeste.
+Les prix publics restent rares dans ce métier, et ils ne couvrent pas toujours la même chose. Une agence belge qui affiche les siens annonce par exemple [un référencement complet à partir de 700 € par mois, ou un audit à partir de 595 €](https://www.clickforest.com/fr/blog/prix-seo-geo). Il s'agit d'un travail plus large que le seul référencement local, qui peut se justifier pour un site important ou un marché très disputé. Pour un indépendant ou une petite entreprise présente dans quelques communes, le besoin est souvent plus modeste : c'est pour lui qu'UpInTown, [agence SEO à Bruxelles pour les petites entreprises](/agence-seo-bruxelles), affiche des formules à prix fixe.
 
 Comparez donc le travail compris avant de comparer les montants, et regardez le total sur un an, frais de départ inclus.
 
