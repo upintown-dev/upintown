@@ -22,10 +22,12 @@ type Item =
 
 // Rows of three alternate: a tall project in the middle, then a statement in its place.
 // A statement only appears with a project on each side, and never when it would leave the last project alone.
+// When two projects are left for a row of three, a statement fills the middle instead of leaving a gap.
 const items: Item[] = [];
 let next = 0;
 for (let row = 0; next < cards.length; row++) {
-  if (row % 2 === 0 || !statements.length || cards.length - next === 3) {
+  const left = cards.length - next;
+  if ((row % 2 === 0 && left !== 2) || !statements.length || left === 3) {
     cards
       .slice(next, next + 3)
       .forEach((card, column) => items.push({ kind: "project", card, tall: column === 1, column }));
