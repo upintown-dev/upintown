@@ -3,15 +3,15 @@ import Button from "./ui/Button.astro";
 import Carousel3D from "./ui/Carousel3D.astro";
 import Words from "./ui/Words.astro";
 import { contactLinks } from "../data/business";
-import learningApp from "../assets/mockups/phones/learning-app-in-hand.jpg";
-import dashboardApp from "../assets/mockups/phones/dashboard-on-foam-cubes.jpg";
-import financeApp from "../assets/mockups/phones/finance-app-on-rock.jpg";
-import recipeApp from "../assets/mockups/phones/recipe-app-on-beam.jpg";
-import greenEnergySite from "../assets/mockups/websites/green-energy.jpg";
-import paymentCardsSite from "../assets/mockups/websites/payment-cards-laptop.jpg";
-import photoEditorSite from "../assets/mockups/websites/photo-editor.jpg";
-import fitnessSite from "../assets/mockups/websites/fitness.jpg";
-import eyewearSite from "../assets/mockups/websites/eyewear.jpg";
+import agencyPricing from "../assets/projects/agence-design-digital/pricing.webp";
+import plerousePhones from "../assets/projects/plerouse/phones.webp";
+import readyyetTablet from "../assets/projects/readyyet/tablet.webp";
+import repairContact from "../assets/projects/reparation-electromenager/contact.webp";
+import repairTablet from "../assets/projects/reparation-electromenager/tablet.webp";
+import rollinHomepage from "../assets/projects/rollin/homepage-closeup.webp";
+import troussoForm from "../assets/projects/trousso/form.webp";
+import vireliaPoster from "../assets/projects/virelia/poster.webp";
+import vireliaSign from "../assets/projects/virelia/sign.webp";
 
 interface Props {
   title: string;
@@ -23,17 +23,16 @@ interface Props {
 
 const { title, text, primary, call } = Astro.props;
 
-// Phone mockups alternate with full-page shots.
 const ringImages = [
-  learningApp,
-  greenEnergySite,
-  dashboardApp,
-  paymentCardsSite,
-  financeApp,
-  photoEditorSite,
-  recipeApp,
-  fitnessSite,
-  eyewearSite,
+  repairTablet,
+  vireliaSign,
+  plerousePhones,
+  rollinHomepage,
+  troussoForm,
+  readyyetTablet,
+  agencyPricing,
+  vireliaPoster,
+  repairContact,
 ];
 ---
 

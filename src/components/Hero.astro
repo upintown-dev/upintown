@@ -2,10 +2,10 @@
 import { Image } from "astro:assets";
 import Highlights from "./Highlights.astro";
 import ShaderBackground from "./ShaderBackground.astro";
-import learningApp from "../assets/mockups/phones/learning-app-in-hand.jpg";
-import dashboardApp from "../assets/mockups/phones/dashboard-on-foam-cubes.jpg";
-import financeApp from "../assets/mockups/phones/finance-app-on-rock.jpg";
-import recipeApp from "../assets/mockups/phones/recipe-app-on-beam.jpg";
+import agencyPhone from "../assets/projects/agence-design-digital/phone.webp";
+import readyyetHand from "../assets/projects/readyyet/hand.webp";
+import rollinPhone from "../assets/projects/rollin/phone.webp";
+import troussoPhone from "../assets/projects/trousso/phone.webp";
 import Badge from "./ui/Badge.astro";
 import Button from "./ui/Button.astro";
 import LoopVideo from "./ui/LoopVideo.astro";
@@ -31,14 +31,14 @@ interface Props {
 
 const { label, title, subtitle, primary, secondary, highlights, videoControls } = Astro.props;
 
-// Placeholder pictures around the video (index 2), which widens to 16:9 on scroll. The outer two hide on phones, so they load lazily.
+// Client projects around the video (index 2), which widens to 16:9 on scroll. The outer two hide on phones, so they load lazily.
 // `position` keeps the subject in view once the landscape picture is cropped to the tall box.
 const pictures = [
-  { src: learningApp, position: "object-center" },
-  { src: dashboardApp, position: "object-center" },
+  { src: troussoPhone, position: "object-center" },
+  { src: rollinPhone, position: "object-[55%_50%]" },
   null,
-  { src: financeApp, position: "object-center" },
-  { src: recipeApp, position: "object-[47%_50%]" },
+  { src: readyyetHand, position: "object-[45%_50%]" },
+  { src: agencyPhone, position: "object-center" },
 ];
 ---
 
