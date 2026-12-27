@@ -77,7 +77,8 @@ const cases = [
   {
     figure: "1er",
     text: "sur Google Maps pour « papeterie bruxelles » autour de sa boutique, une recherche faite 880 fois par mois.",
-    client: "Papeterie du Parc",
+    client: "Papeterie Anglaise",
+    domain: "papeterieanglaise.be",
     place: "Woluwe-Saint-Lambert",
     query: "papeterie bruxelles",
     rank: 1,
@@ -85,7 +86,8 @@ const cases = [
   {
     figure: "2e",
     text: "sur Google pour « nettoyage gouttières bruxelles » et « nettoyage panneaux solaires bruxelles ».",
-    client: "Net & Clair",
+    client: "CleanNgo",
+    domain: "cleanngo.be",
     place: "Bruxelles",
     query: "nettoyage gouttières bruxelles",
     rank: 2,
@@ -347,17 +349,20 @@ const faq = [
             <p class="text-display font-semibold text-ink">{item.figure}</p>
             <p class="mt-3 max-w-sm text-lg leading-relaxed text-pretty text-ash-600">{item.text}</p>
             <p class="mt-6 text-ink">
-              <span class="font-semibold">{item.client}</span>
+              <a
+                href={`https://${item.domain}`}
+                class="font-semibold underline decoration-ash-300 underline-offset-4 hover:decoration-ink"
+              >
+                {item.client}
+              </a>
               <span class="text-ash-600"> · {item.place}</span>
             </p>
           </div>
-          <SearchRankPreview query={item.query} rank={item.rank} name={item.client} domain={item.place} />
+          <SearchRankPreview query={item.query} rank={item.rank} name={item.client} domain={item.domain} />
         </article>
       ))}
     </div>
-    <p class="mt-6 text-sm text-ash-600">
-      Noms modifiés pour préserver l'anonymat de nos clients. Chiffres réels, relevés sur Google en décembre 2026.
-    </p>
+    <p class="mt-6 text-sm text-ash-600">Chiffres relevés sur Google en décembre 2026.</p>
   </section>
 
   <section
